@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import './JobExchangePage.css';
+import { Amendments, AmendmentMark, AMENDMENT_TEXT } from '../components/Amendments';
 
 // Types for the 3 pillars of the job marketplace
 interface DeveloperToken {
@@ -49,7 +50,7 @@ interface JobListing {
   };
   description: string;
   requirements: string[];
-  perks: string[];
+  perks: React.ReactNode[];
   kpis: string[];
   targets: string[];
   posted: Date;
@@ -188,7 +189,7 @@ const JobExchangePage: React.FC<{
       },
       description: 'Lead blockchain development projects and mentor junior developers',
       requirements: ['5+ years blockchain experience', 'Solidity expertise', 'DeFi protocols'],
-      perks: ['Remote work', 'Token equity', 'Health insurance', 'Learning budget'],
+      perks: ['Remote work', <><del>Token equity</del> <AmendmentMark n={1} /></>, 'Health insurance', 'Learning budget'],
       kpis: ['Deploy 2+ smart contracts monthly', 'Code review turnaround < 24h', 'Team mentoring score > 4.5'],
       targets: ['Build scalable DeFi protocols', 'Increase platform TVL by 50%', 'Launch 3 new features per quarter'],
       posted: new Date('2025-01-10'),
@@ -244,6 +245,7 @@ const JobExchangePage: React.FC<{
         <header className="exchange-header">
           <h1>Bitcoin Jobs Exchange</h1>
           <p>Decentralized marketplace for blockchain talent, projects, and token-based work</p>
+          <Amendments items={[AMENDMENT_TEXT.noDividends, AMENDMENT_TEXT.noTrading]} />
           
           <nav className="exchange-nav">
             <button 
@@ -331,7 +333,7 @@ const JobExchangePage: React.FC<{
           <div className="jobs-section">
             <div className="section-header">
               <h2>Career Opportunities</h2>
-              <p>Full-time roles, contracts, and remote positions with token equity</p>
+              <p>Full-time roles, contracts, and remote positions <del>with token equity</del> <AmendmentMark n={1} /></p>
             </div>
             
             <div className="jobs-grid">
@@ -410,7 +412,7 @@ const JobExchangePage: React.FC<{
           <div className="exchange-section">
             <div className="section-header">
               <h2>Team Token Exchange</h2>
-              <p>Trade team equity tokens representing compute time, expertise, and AI services</p>
+              <p><del>Trade team equity tokens representing compute time, expertise, and AI services</del> <AmendmentMark n={1} /> <AmendmentMark n={2} /></p>
             </div>
             
             <div className="exchange-layout">
