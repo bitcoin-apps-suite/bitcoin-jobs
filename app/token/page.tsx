@@ -2,12 +2,14 @@
 
 import React from 'react';
 import './TokenPage.css';
+import { Amendments, AmendmentMark, AMENDMENT_TEXT } from '../../components/Amendments';
 
 export default function TokenPage() {
   return (
     <div className="App">
       <div className="token-page">
       <div className="token-container">
+        <Amendments items={[AMENDMENT_TEXT.noDividends, AMENDMENT_TEXT.noOffer, AMENDMENT_TEXT.noTrading]} />
         {/* Hero Section */}
         <section className="token-hero">
           <h1><span style={{color: '#ffffff'}}>The</span> <span style={{color: '#40e0d0'}}>Bitcoin Jobs</span> <span style={{color: '#ffffff'}}>Token</span></h1>
@@ -58,11 +60,11 @@ export default function TokenPage() {
                 who contribute meaningful code that gets merged into production
               </li>
               <li>
-                <strong>Revenue Sharing:</strong> The Bitcoin Corporation LTD intends to distribute 
-                dividends to token holders from platform transaction fees and premium services
+                <del><strong>Revenue Sharing:</strong> The Bitcoin Corporation LTD intends to distribute 
+                dividends to token holders from platform transaction fees and premium services</del> <AmendmentMark n={1} />
               </li>
               <li>
-                <strong>Contribution = Ownership:</strong> Build value, receive tokens, share in success
+                <del><strong>Contribution = Ownership:</strong> Build value, receive tokens, share in success</del> <AmendmentMark n={1} />
               </li>
               <li>
                 <strong>Transparent Allocation:</strong> All token grants are recorded on-chain via BSV
@@ -86,8 +88,8 @@ export default function TokenPage() {
                 capital raising. $BJOBS tokens are rewards for contribution, not investment instruments
               </li>
               <li>
-                <strong>Future Equity:</strong> The Bitcoin Corporation LTD may incorporate and offer 
-                regulated equity shares separately from the token system
+                <del><strong>Future Equity:</strong> The Bitcoin Corporation LTD may incorporate and offer 
+                regulated equity shares separately from the token system</del> <AmendmentMark n={2} />
               </li>
             </ul>
           </div>
@@ -154,7 +156,7 @@ export default function TokenPage() {
                   <span className="arrow">→</span>
                 </div>
                 <div className="flow-item">
-                  <span>Dividends to $BJOBS holders</span>
+                  <del><span>Dividends to $BJOBS holders</span></del> <AmendmentMark n={1} />
                   <span className="arrow">→</span>
                 </div>
                 <div className="flow-item">
@@ -272,14 +274,14 @@ export default function TokenPage() {
           <h2>Legal & Regulatory Notice</h2>
           <div className="legal-content">
             <p>
-              <strong>Revenue Sharing Model:</strong> The $BJOBS token is designed to enable revenue 
+              <del><strong>Revenue Sharing Model:</strong> The $BJOBS token is designed to enable revenue 
               sharing with contributors through dividend distributions. Token holders may receive dividends 
-              based on platform revenues from job posting fees and transaction processing.
+              based on platform revenues from job posting fees and transaction processing.</del> <AmendmentMark n={1} />
             </p>
             <p>
-              <strong>Trading & Liquidity:</strong> The $BJOBS token is intended to be freely tradable 
+              <del><strong>Trading & Liquidity:</strong> The $BJOBS token is intended to be freely tradable 
               on the Bitcoin Jobs Exchange and associated platforms. We encourage an active secondary 
-              market to provide liquidity and price discovery for contributors' work.
+              market to provide liquidity and price discovery for contributors' work.</del> <AmendmentMark n={3} />
             </p>
             <p>
               By participating in the token ecosystem, you acknowledge that token allocation is discretionary, 
